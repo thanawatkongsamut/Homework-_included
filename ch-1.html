@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>ระบบจัดการสินค้า</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Kanit', sans-serif;
+        }
+    </style>
+</head>
+<body>
+    <h1>ระบบจัดการสินค้า</h1>
+    <button onclick="getData()">เพิ่มสินค้า</button>
+    <button onclick="clearData()">ล้างข้อมูล</button>
+    
+    <div id="result"></div>
+
+    <script>
+        function getData() {
+            let name = prompt("กรุณากรอกชื่อสินค้า:");
+            let price = prompt("กรุณากรอกราคา:");
+            let category = prompt("กรุณากรอกหมวดหมู่สินค้า:");
+            let brand = prompt("กรุณากรอกยี่ห้อ:");
+            let stock = prompt("กรุณากรอกจำนวนสินค้าคงเหลือ:");
+            let description = prompt("กรุณากรอกรายละเอียดสินค้า:");
+            
+            document.getElementById("result").innerHTML = 
+                "<h2>ข้อมูลสินค้าที่เพิ่ม</h2>" +
+                "ชื่อสินค้า: " + name + "<br>" +
+                "ราคา: " + price + " บาท<br>" +
+                "หมวดหมู่: " + category + "<br>" +
+                "ยี่ห้อ: " + brand + "<br>" +
+                "จำนวนคงเหลือ: " + stock + " ชิ้น<br>" +
+                "รายละเอียด: " + description + "<br>";
+            
+            alert(
+                "ชื่อสินค้า: " + name +
+                "\nราคา: " + price + " บาท" +
+                "\nหมวดหมู่: " + category +
+                "\nยี่ห้อ: " + brand +
+                "\nจำนวนคงเหลือ: " + stock + " ชิ้น" +
+                "\nรายละเอียด: " + description
+            );
+            
+            console.log("ชื่อสินค้า:", name);
+            console.log("ราคา:", price);
+            console.log("หมวดหมู่:", category);
+            console.log("ยี่ห้อ:", brand);
+            console.log("จำนวนคงเหลือ:", stock);
+            console.log("รายละเอียด:", description);
+        }
+        
+        function clearData() {
+            document.getElementById("result").innerHTML = "";
+        }
+    </script>
+</body>
+</html>
